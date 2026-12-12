@@ -24,7 +24,8 @@ services:
       - TZ=America/Kentucky/Louisville
       - LLDAP_JWT_SECRET=${LLDAP_JWT_SECRET}
       - LLDAP_KEY_SEED=${LLDAP_KEY_SEED}
-      - LLDAP_LDAP_BASE_DN=dc=dessyhomelab,dc=local
+      # Set your domain DN with an exmaple of DN=exmaple, dc=com
+      - LLDAP_LDAP_BASE_DN=dc=YOUR,dc=DOMAIN
       - LLDAP_LDAP_USER_PASS=${LLDAP_USER_PASS} # If the password contains '$', escape it (e.g. Pas$$word sets Pas$word)
       # If using LDAPS, set enabled true and configure cert and key path
       - LLDAP_LDAPS_OPTIONS__ENABLED=true
