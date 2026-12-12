@@ -1,0 +1,15 @@
+services:
+  twingate_connector:
+    container_name: twingate-connector
+    restart: always
+    image: "docker.io/twingate/connector:latest"
+    environment:
+      - TWINGATE_NETWORK=${TWINGATE_NETWORK}
+      - TWINGATE_ACCESS_TOKEN=${TWINGATE_ACCESS_TOKEN}
+      - TWINGATE_REFRESH_TOKEN=${TWINGATE_REFRESH_TOKEN}
+      - TWINGATE_LOG_ANALYTICS=v3
+      - TWINGATE_LOG_LEVEL=7
+      - TWINGATE_DNS=8.8.8.8
+    network_mode: host
+    sysctls:
+      net.ipv4.ping_group_range: "0 2147483647"
